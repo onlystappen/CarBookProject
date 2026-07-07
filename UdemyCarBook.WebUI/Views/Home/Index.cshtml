@@ -1,0 +1,159 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<!-- HERO / BANNER -->
+<section class="cb-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="cb-hero-badge">Premium Araç Kiralama</span>
+                <h1>@(Model.Banner?.Title ?? "İhtiyacın olan aracı, hemen kirala")</h1>
+                <p>@(Model.Banner?.Description ?? "Geniş filomuzdaki araçlarla şehir içi ya da şehirler arası her yolculuğa hazırız. Uygun fiyat, kolay rezervasyon.")</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a class="btn cb-btn-primary btn-lg" asp-controller="Cars" asp-action="Index">Araçları Gör</a>
+                    <a class="btn btn-outline-light btn-lg rounded-pill" asp-controller="Contact" asp-action="Index">İletişime Geç</a>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.Banner?.VideoDescription))
+                {
+                    <p class="mt-4 text-white-50 small">@Model.Banner.VideoDescription</p>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+@if (Model.About != null)
+{
+    <section class="cb-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    @if (!string.IsNullOrWhiteSpace(Model.About.ImageUrl))
+                    {
+                        <div class="cb-detail-img">
+                            <img src="@Model.About.ImageUrl" alt="@Model.About.Title" />
+                        </div>
+                    }
+                </div>
+                <div class="col-lg-6">
+                    <span class="cb-eyebrow">Hakkımızda</span>
+                    <h2>@Model.About.Title</h2>
+                    <p class="cb-section-lead mt-3">@Model.About.Description</p>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- SERVICES -->
+@if (Model.Services.Any())
+{
+    <section class="cb-section cb-section-alt">
+        <div class="container">
+            <div class="text-center mx-auto" style="max-width:640px;">
+                <span class="cb-eyebrow">Neler Sunuyoruz</span>
+                <h2>Hizmetlerimiz</h2>
+                <p class="cb-section-lead mx-auto">Kiralama sürecinin her adımında yanınızdayız.</p>
+            </div>
+            <div class="row g-4 mt-4">
+                @foreach (var service in Model.Services)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="cb-card p-4">
+                            @if (!string.IsNullOrWhiteSpace(service.IconUrl))
+                            {
+                                <div class="cb-service-icon">
+                                    <img src="@service.IconUrl" alt="@service.Title" />
+                                </div>
+                            }
+                            <h5 class="fw-bold">@service.Title</h5>
+                            <p class="text-muted mb-0">@service.Description</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- FEATURED CARS -->
+<section class="cb-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+            <div>
+                <span class="cb-eyebrow">Filomuz</span>
+                <h2>Öne Çıkan Araçlar</h2>
+            </div>
+            <a class="btn btn-cb-outline" asp-controller="Cars" asp-action="Index">Tüm Araçları Gör</a>
+        </div>
+
+        @if (Model.FeaturedCars.Any())
+        {
+            <div class="row g-4 mt-2">
+                @foreach (var car in Model.FeaturedCars)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="cb-car-card">
+                            <div class="cb-car-img-wrap">
+                                @if (!string.IsNullOrWhiteSpace(car.CoverImageUrl))
+                                {
+                                    <img src="@car.CoverImageUrl" alt="@car.Model" />
+                                }
+                            </div>
+                            <div class="p-3">
+                                <div class="cb-car-brand">@car.BrandName</div>
+                                <h5 class="fw-bold mb-2">@car.Model</h5>
+                                <div class="cb-car-specs mb-3">
+                                    <span>@car.Transmission</span>
+                                    <span>@car.Fuel</span>
+                                    <span>@car.Seat Koltuk</span>
+                                </div>
+                                <a class="btn cb-btn-primary w-100" asp-controller="Cars" asp-action="Detail" asp-route-id="@car.CarID">Detayları Gör</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mt-4">Şu anda listelenecek araç bulunamadı.</p>
+        }
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+@if (Model.Testimonials.Any())
+{
+    <section class="cb-section cb-section-alt">
+        <div class="container">
+            <div class="text-center mx-auto" style="max-width:640px;">
+                <span class="cb-eyebrow">Müşteri Yorumları</span>
+                <h2>Bizden Bahsedenler</h2>
+            </div>
+            <div class="row g-4 mt-4">
+                @foreach (var t in Model.Testimonials)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="cb-testimonial">
+                            <p class="cb-testimonial-quote">"@t.Comment"</p>
+                            <div class="d-flex align-items-center gap-3 mt-3">
+                                @if (!string.IsNullOrWhiteSpace(t.ImageUrl))
+                                {
+                                    <img src="@t.ImageUrl" alt="@t.Name" />
+                                }
+                                <div>
+                                    <div class="fw-bold">@t.Name</div>
+                                    <div class="text-muted small">@t.Title</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

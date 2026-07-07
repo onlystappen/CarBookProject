@@ -1,0 +1,59 @@
+@model CarDetailDto
+@{
+    ViewData["Title"] = Model.Model;
+    var brandName = ViewBag.BrandName as string;
+}
+
+<section class="cb-section">
+    <div class="container">
+        <a asp-controller="Cars" asp-action="Index" class="text-decoration-none text-muted mb-3 d-inline-block">&larr; Tüm araçlara dön</a>
+
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="cb-detail-img">
+                    <img src="@(!string.IsNullOrWhiteSpace(Model.BigImageUrl) ? Model.BigImageUrl : Model.CoverImageUrl)" alt="@Model.Model" />
+                </div>
+            </div>
+            <div class="col-lg-5">
+                @if (!string.IsNullOrWhiteSpace(brandName))
+                {
+                    <div class="cb-car-brand mb-2">@brandName</div>
+                }
+                <h1 class="fw-bold" style="font-size:2rem;">@Model.Model</h1>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-6 col-sm-3">
+                        <div class="cb-spec-box">
+                            <div class="cb-spec-value">@Model.Transmission</div>
+                            <div class="cb-spec-label">Vites</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="cb-spec-box">
+                            <div class="cb-spec-value">@Model.Fuel</div>
+                            <div class="cb-spec-label">Yakıt</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="cb-spec-box">
+                            <div class="cb-spec-value">@Model.Seat</div>
+                            <div class="cb-spec-label">Koltuk</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="cb-spec-box">
+                            <div class="cb-spec-value">@Model.Luggage</div>
+                            <div class="cb-spec-label">Bagaj</div>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="list-unstyled mt-4 text-muted">
+                    <li class="mb-2"><strong class="text-dark">Kilometre:</strong> @Model.Km.ToString("N0") km</li>
+                </ul>
+
+                <a class="btn cb-btn-primary btn-lg w-100 mt-3" asp-controller="Contact" asp-action="Index">Bu Araç İçin Rezervasyon Talebi Gönder</a>
+            </div>
+        </div>
+    </div>
+</section>

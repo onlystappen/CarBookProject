@@ -1,0 +1,53 @@
+@model SiteFooterViewModel
+
+<footer class="cb-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5>Car<span style="color:#f2a900;">Book</span></h5>
+                <p class="small">@(Model.Address?.Description ?? "Güvenilir ve konforlu araç kiralama deneyimi için doğru adres.")</p>
+                @if (Model.SocialMedias.Any())
+                {
+                    <div class="mt-3">
+                        @foreach (var s in Model.SocialMedias)
+                        {
+                            <a class="cb-social-icon" href="@s.Url" target="_blank" rel="noopener" title="@s.Name">
+                                @if (!string.IsNullOrWhiteSpace(s.Icon))
+                                {
+                                    <img src="@s.Icon" alt="@s.Name" />
+                                }
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <h5>Menü</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                    <li class="mb-2"><a asp-controller="Cars" asp-action="Index">Araçlar</a></li>
+                    <li class="mb-2"><a asp-controller="Contact" asp-action="Index">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <h5>İletişim</h5>
+                @if (Model.Address != null)
+                {
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">@Model.Address.Adress</li>
+                        <li class="mb-2"><a href="mailto:@Model.Address.Email">@Model.Address.Email</a></li>
+                        <li class="mb-2"><a href="tel:@Model.Address.Phone">@Model.Address.Phone</a></li>
+                    </ul>
+                }
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <h5>Bize Ulaşın</h5>
+                <p class="small">Rezervasyon ve sorularınız için bize yazın.</p>
+                <a class="btn cb-btn-primary btn-sm" asp-controller="Contact" asp-action="Index">İletişim Formu</a>
+            </div>
+        </div>
+        <div class="cb-footer-bottom text-center">
+            &copy; @DateTime.Now.Year CarBook. Tüm hakları saklıdır.
+        </div>
+    </div>
+</footer>

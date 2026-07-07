@@ -1,0 +1,70 @@
+@model CarsIndexViewModel
+@{
+    ViewData["Title"] = "Araçlar";
+}
+
+<section class="cb-hero py-5">
+    <div class="container">
+        <span class="cb-hero-badge">Filo</span>
+        <h1 style="font-size:2.2rem;">Tüm Araçlarımız</h1>
+        <p>İhtiyacınıza uygun aracı seçin, hemen rezervasyon için iletişime geçin.</p>
+    </div>
+</section>
+
+<section class="cb-section pt-4">
+    <div class="container">
+        <form method="get" asp-controller="Cars" asp-action="Index" class="cb-filter-bar d-flex flex-wrap align-items-center gap-3 mb-4">
+            <label class="fw-semibold mb-0">Marka:</label>
+            <select name="brandId" class="form-select" style="max-width:240px;" onchange="this.form.submit()">
+                <option value="">Tüm Markalar</option>
+                @foreach (var brand in Model.Brands)
+                {
+                    <option value="@brand.BrandID" selected="@(Model.SelectedBrandId == brand.BrandID)">@brand.Name</option>
+                }
+            </select>
+            @if (Model.SelectedBrandId.HasValue)
+            {
+                <a asp-controller="Cars" asp-action="Index" class="btn btn-cb-outline btn-sm">Filtreyi Temizle</a>
+            }
+            <span class="text-muted ms-auto">@Model.Cars.Count araç bulundu</span>
+        </form>
+
+        @if (Model.Cars.Any())
+        {
+            <div class="row g-4">
+                @foreach (var car in Model.Cars)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="cb-car-card">
+                            <div class="cb-car-img-wrap d-flex align-items-center justify-content-center" style="background: #1e293b; height: 200px;">
+                                <!-- 🚀 İnternetin sapık algoritmalarını bypass ettik bra, dinamik akıllı placeholder kartı basıyoruz -->
+                                <div class="text-center text-white p-3">
+                                    <i class="bi bi-car-front-fill" style="font-size: 2.5rem; color: #f59e0b;"></i>
+                                    <h4 class="fw-bold mt-2 mb-0" style="letter-spacing: 1px;">@car.BrandName.ToUpper()</h4>
+                                    <small class="text-muted text-uppercase" style="font-size: 0.85rem;">@car.Model</small>
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <div class="cb-car-brand">@car.BrandName</div>
+                                <h5 class="fw-bold mb-2">@car.Model</h5>
+                                <div class="cb-car-specs mb-3">
+                                    <span>@car.Transmission</span>
+                                    <span>@car.Fuel</span>
+                                    <span>@car.Seat Koltuk</span>
+                                    <span>@car.Luggage Bagaj</span>
+                                </div>
+                                <a class="btn cb-btn-primary w-100" asp-controller="Cars" asp-action="Detail" asp-route-id="@car.CarID">Detayları Gör</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <p class="text-muted">Seçilen kriterlere uygun araç bulunamadı.</p>
+            </div>
+        }
+    </div>
+</section>

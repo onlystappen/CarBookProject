@@ -1,0 +1,83 @@
+@model ContactCreateDto
+@{
+    ViewData["Title"] = "İletişim";
+    var address = ViewBag.Address as FooterAdressDto;
+    var success = TempData["ContactSuccess"] as bool?;
+    var message = TempData["ContactResult"] as string;
+}
+
+<section class="cb-hero py-5">
+    <div class="container">
+        <span class="cb-hero-badge">İletişim</span>
+        <h1 style="font-size:2.2rem;">Bizimle İletişime Geçin</h1>
+        <p>Sorularınız ve rezervasyon talepleriniz için formu doldurun, size en kısa sürede dönüş yapalım.</p>
+    </div>
+</section>
+
+<section class="cb-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                @if (!string.IsNullOrWhiteSpace(message))
+                {
+                    <div class="alert @(success == true ? "alert-success" : "alert-danger")">
+                        @message
+                    </div>
+                }
+
+                <form asp-controller="Contact" asp-action="Index" method="post" class="cb-card p-4">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Adınız Soyadınız" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" placeholder="ornek@eposta.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Subject" class="form-label fw-semibold"></label>
+                        <input asp-for="Subject" class="form-control" placeholder="Mesaj konusu" />
+                        <span asp-validation-for="Subject" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Message" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Message" class="form-control" rows="5" placeholder="Mesajınızı yazın"></textarea>
+                        <span asp-validation-for="Message" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn cb-btn-primary btn-lg w-100">Gönder</button>
+                </form>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="cb-card p-4 h-100">
+                    <h5 class="fw-bold mb-3">İletişim Bilgileri</h5>
+                    @if (address != null)
+                    {
+                        <p class="text-muted">@address.Description</p>
+                        <ul class="list-unstyled text-muted">
+                            <li class="mb-2"><strong class="text-dark">Adres:</strong> @address.Adress</li>
+                            <li class="mb-2"><strong class="text-dark">E-posta:</strong> <a href="mailto:@address.Email">@address.Email</a></li>
+                            <li class="mb-2"><strong class="text-dark">Telefon:</strong> <a href="tel:@address.Phone">@address.Phone</a></li>
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted">İletişim bilgileri yükleniyor...</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
